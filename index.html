@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>พายเรือตลาดน้ำ</title>
 <meta name="claude:search" content="เกมพายเรือเก็บผลไม้ในตลาดน้ำไทย เลือกเรือได้ 4 ลำ เลือกระดับง่าย ปานกลาง ยาก แตะซ้ายขวาหรือปัดนิ้วเพื่อเปลี่ยนเลน เก็บมะม่วง กล้วย มังคุด แก้วมังกร ทุเรียน และหลบถังไม้ ขอนไม้ จระเข้ A Thai floating market boat runner game.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;700&display=swap">
 <style>
 /* layout: canvas เต็มจอวาดภาพคลองตลาดน้ำ, HUD ป้ายไม้ด้านบน, เมนูเป็นแผ่นป้ายกลางจอ ควบคุมด้วยการแตะครึ่งจอหรือปัดนิ้ว */
 :root{
   --water:#1aa7e0; --wood:#8a4b1f; --wood-dk:#5a2d0e; --wood-lt:#c9823c;
   --paper:#fff4d6; --ink:#4a2509; --gold:#ffe14d; --go:#2f9e44; --orange:#f08c00;
-  --font:'Mali','Noto Sans Thai','Leelawadee UI',Tahoma,system-ui,sans-serif;
+  --font:'Mitr','Noto Sans Thai','Leelawadee UI',Tahoma,system-ui,sans-serif;
 }
 html,body{height:100%}
 body{background:var(--water);color:var(--ink);font-family:var(--font);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -79,17 +79,6 @@ kbd{font-family:var(--font);border:2px solid var(--wood);border-bottom-width:4px
 @media (max-height:520px){.card{padding:10px 16px;gap:7px;max-width:560px}.card h1{font-size:30px}.btn{padding:5px 14px}.btn.primary{font-size:20px}#buffs{top:70px}.stat small{font-size:11px}.stat b{font-size:22px}#lives{font-size:20px}#cnum{font-size:70px}.boats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 html,body{margin:0}
 [hidden]{display:none!important}
-.card h1,.card h2,.btn,.btn.primary,.plank{text-shadow:none}
-.card h1{color:#6b4430}
-#enter{background:#fffaf0;color:#6b4430;border:0;box-shadow:0 8px 22px #0b4a6e55;font-weight:700}
-@media (orientation:landscape){#enter{left:50%;width:min(34%,260px)}}
-#hud{max-width:640px;margin:0 auto}
-@media (min-width:700px) and (min-height:700px){.card{max-width:460px;padding:24px;gap:12px}}
-@media (orientation:landscape) and (max-height:520px){#menu .card{gap:5px}#mfruit{display:none}#menu .card p{font-size:13px}}
-@media (min-width:700px) and (min-height:600px){#enter{width:min(60%,320px);font-size:28px;padding:12px;bottom:14%}}
-@media (orientation:portrait) and (min-width:700px){#enter{bottom:8%}}
-@media (min-width:1400px) and (min-height:850px){.card{zoom:1.25}#hud{zoom:1.25}#enter{zoom:1.2}}
-@media (min-width:2200px) and (min-height:1250px){.card{zoom:1.6}#hud{zoom:1.6}#enter{zoom:1.5}}
 </style>
 
 </head>
@@ -341,11 +330,11 @@ let W,H,L,yP,vy,yFar,dpr,bx,by,bw,bh;
 const SLOPE=.953;
 const hwAt=y=>Math.min(W/2+20,SLOPE*(y-vy));
 function resize(){
-  const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1,Math.sqrt(4e6/(W*H||1)));cv.width=W*dpr;cv.height=H*dpr;
+  const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;
   const tall=W<H;
   bh=Math.max(H,W/BGR);bw=bh*BGR;bx=(W-bw)/2;by=(H-bh)*.3;
   vy=by-.175*bh;yFar=by+.14*bh;yP=H*(tall?.76:.78);
-  L=Math.min(W*(tall?.29:.2),H*.2,Math.max(165,H*.14),SLOPE*(yP-vy)/1.9);
+  L=Math.min(W*(tall?.29:.26),H*.5,SLOPE*(yP-vy)/1.9);
 }
 const F=1000,FAR=1700;
 const scaleAt=d=>F/(F+Math.max(d,-400));
@@ -497,11 +486,11 @@ function draw(){
     });
   }
   const gx=inGame?G.x:0,px=W/2+gx*L;
-  if(inGame&&!(G.inv>0&&Math.floor(time*12)%2))drawBoat(boatImg[opt.boat],px,yP,L*1.72,stroke,inGame?(G.lane-1-G.x)*.18:0,inGame?G.bounce:0);
+  if(!(inGame&&G.inv>0&&Math.floor(time*12)%2))drawBoat(boatImg[opt.boat],px,yP,L*1.72,stroke,inGame?(G.lane-1-G.x)*.18:0,inGame?G.bounce:0);
   if(inGame){
     if(G.shield>0){ctx.strokeStyle=G.shield<1.5&&Math.floor(time*8)%2?'#fff4':'#a5e8ff';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(px,yP-L*.05,L*.64,L*.84,0,0,TAU);ctx.stroke()}
     G.drops.forEach(p=>{ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fill()});
-    ctx.font='700 28px Mali,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.lineJoin='round';ctx.strokeStyle='#4a2509';
+    ctx.font='700 28px Mitr,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.lineJoin='round';ctx.strokeStyle='#4a2509';
     G.pops.forEach(p=>{const x=W/2+p.x*L,y=yP-L*.55-p.t*70;ctx.globalAlpha=1-p.t;ctx.strokeText(p.text,x,y);ctx.fillStyle=p.col;ctx.fillText(p.text,x,y);ctx.globalAlpha=1});
   }
 }
@@ -533,30 +522,54 @@ function preview(id){
   drawBoat(boatImg[id],48,40,84,.2,0,0);
   ctx=old;return c;
 }
-/* ---------- หน้าปกเกม: ฉากกับชื่อเกมแบบเรียบ ๆ ---------- */
+/* ---------- หน้าปกเกม ---------- */
 const ccv=$('ccv');
-document.fonts&&document.fonts.load("700 40px Mali",'พายเรือตลาดน้ำ').catch(()=>{});
+function logo(g,text,x,y,size,c1,c2){
+  g.font=`700 ${size}px Mitr,'Noto Sans Thai',sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  g.strokeStyle='#4a2008';g.lineWidth=size*.26;g.strokeText(text,x,y+size*.07);
+  g.strokeStyle='#fff';g.lineWidth=size*.14;g.strokeText(text,x,y);
+  g.fillStyle=lin(g,0,y-size*.5,0,y+size*.45,c1,c2);g.fillText(text,x,y);
+}
+function star(g,x,y,r){g.beginPath();for(let i=0;i<8;i++){const a=i*TAU/8,q=i%2?r*.28:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill()}
 function drawCover(){
   if($('cover').hidden||!bgImg)return;
   const w=ccv.clientWidth,h=ccv.clientHeight,k=Math.min(3,devicePixelRatio||1);if(!w)return;
   if(ccv.width!==Math.round(w*k)||ccv.height!==Math.round(h*k)){ccv.width=Math.round(w*k);ccv.height=Math.round(h*k)}
-  const g=ccv.getContext('2d');g.setTransform(k,0,0,k,0,0);
+  const g=ccv.getContext('2d'),tall=w<h;g.setTransform(k,0,0,k,0,0);g.imageSmoothingQuality='high';
+  // ฉากตลาดน้ำ: จอแนวตั้งจะดึงร้านค้าสองฝั่งเข้ามาให้เห็น
   const iw=bgImg.naturalWidth,ih=bgImg.naturalHeight,s=Math.max(w/iw,h/ih);
   g.drawImage(bgImg,(w-iw*s)/2,(h-ih*s)/2,iw*s,ih*s);
-  if(w<h){const sw=iw*.3,dw=w*.5,dh=dw*ih/sw;
+  if(tall){const sw=iw*.3,dw=w*.5,dh=dw*ih/sw;
     for(const right of[0,1]){const off=document.createElement('canvas');off.width=Math.round(dw*k);off.height=Math.round(dh*k);const o=off.getContext('2d');o.scale(k,k);
       o.drawImage(bgImg,right?iw-sw:0,0,sw,ih,0,0,dw,dh);o.globalCompositeOperation='destination-in';
-      const q=lin(o,right?0:dw,0,right?dw:0,0,'#0000','#000');q.addColorStop(.45,'#000');o.fillStyle=q;o.fillRect(0,0,dw,dh);
+      o.fillStyle=lin(o,right?0:dw,0,right?dw:0,0,'#0000','#000');o.fillStyle.addColorStop(.45,'#000');o.fillRect(0,0,dw,dh);
       o.fillStyle=lin(o,0,dh*.72,0,dh,'#000','#0000');o.fillRect(0,0,dw,dh);
-      o.fillStyle=lin(o,0,0,0,dh*.35,'#0000','#000');o.fillRect(0,0,dw,dh);
-      g.drawImage(off,right?w-dw:0,h*.5,dw,dh)}}
-  const fs=Math.min(w*.14,h*.11,Math.max(86,h*.082)),cy=h*(w<h?.3:.4),pw=Math.min(w-40,fs*6),ph=fs*3.5;
-  g.save();g.shadowColor='#0b4a6e40';g.shadowBlur=30;g.shadowOffsetY=10;g.fillStyle='#fffaf0f2';
-  g.beginPath();g.roundRect(w/2-pw/2,cy-ph/2,pw,ph,fs*.6);g.fill();g.restore();
-  g.textAlign='center';g.textBaseline='middle';g.font=`700 ${fs}px Mali,'Noto Sans Thai',sans-serif`;
-  g.fillStyle='#6b4430';g.fillText('พายเรือ',w/2,cy-fs*.68);
-  g.fillStyle='#1c86b8';g.fillText('ตลาดน้ำ',w/2,cy+fs*.74);
-  g.textBaseline='alphabetic';
+      g.drawImage(off,right?w-dw:0,h*.2,dw,dh)}}
+  const cx=tall?w/2:w*.28,ty=tall?h*.13:h*.25,fs=tall?Math.min(w*.2,h*.1):Math.min(w*.092,h*.2);
+  // แสงอาทิตย์หลังชื่อเกม
+  g.save();g.translate(cx,ty+fs*.5);g.rotate(time*.08);g.fillStyle=rad(g,0,0,fs*.5,fs*4.2,'#fff6b0aa','#fff6b000');
+  for(let i=0;i<14;i++){g.rotate(TAU/14);g.beginPath();g.moveTo(0,0);g.arc(0,0,fs*4.2,-.11,.11);g.fill()}g.restore();
+  // ธงราว
+  for(let row=0;row<1;row++){const y0=h*.012;g.strokeStyle='#6b3a14';g.lineWidth=2;g.beginPath();g.moveTo(0,y0);g.quadraticCurveTo(w/2,y0+34,w,y0);g.stroke();
+    const n=Math.ceil(w/34);for(let i=0;i<n;i++){const u=(i+.5)/n,x=u*w,y=y0+68*u*(1-u),sw=Math.sin(time*3+i)*3;g.fillStyle=['#ff4d4d','#ffd43b','#37b24d','#339af0','#f06595'][i%5];g.beginPath();g.moveTo(x-11,y);g.lineTo(x+11,y);g.lineTo(x+sw,y+22);g.fill()}}
+  logo(g,'พายเรือ',cx,ty,fs,'#ffd43b','#f76707');
+  logo(g,'ตลาดน้ำ',cx,ty+fs*1.22,fs*1.12,'#4dd4ff','#1864ab');
+  // ป้ายคำโปรย
+  const sub='เก็บผลไม้ หลบจระเข้ พายให้ไกล',ps=fs*.25,py=ty+fs*2.22;g.font=`500 ${ps}px Mitr,sans-serif`;const tw=g.measureText(sub).width+ps*2;
+  g.fillStyle='#fff4d6';g.strokeStyle='#8a4b1f';g.lineWidth=3;g.beginPath();g.roundRect(cx-tw/2,py-ps,tw,ps*2,ps);g.fill();g.stroke();
+  g.fillStyle='#6b2f06';g.fillText(sub,cx,py);g.textBaseline='alphabetic';
+  // เรือพายลำใหญ่
+  const bx0=tall?w/2:w*.72,by0=tall?h*.63:h*.58,bw0=tall?Math.min(w*1.05,h*.56):Math.min(w*.56,h*1.08);
+  const old=ctx;ctx=g;drawBoat(boatImg[opt.boat],bx0,by0+Math.sin(time*1.8)*4,bw0,stroke,Math.sin(time*.9)*.015);ctx=old;
+  // ผลไม้ลอยรอบเรือ
+  const fw=bw0*(tall?.2:.17);
+  const spots=tall?[['mango',-.43,-.33],['dragon',.42,-.35],['banana',-.44,.05],['durian',.45,.03],['mangosteen',-.34,.34],['croc',.36,.34]]
+    :[['mango',-.3,-.29],['dragon',.4,-.27],['banana',-.38,.06],['durian',.44,.03],['mangosteen',-.34,.27],['croc',.36,.27]];
+  spots.forEach(([n,x,y],i)=>{
+    const px=Math.max(fw*.55,Math.min(w-fw*.55,bx0+x*bw0)),yy=Math.min(tall?h-105-fw*.5:h-fw*.55,by0+y*bw0)+Math.sin(time*2.2+i*1.4)*5;
+    oval(g,rad(g,px,yy,fw*.2,fw*.75,'#fffbe0e0','#fff2a000'),px,yy,fw*.75,fw*.75,0,null);
+    g.save();g.translate(px,yy);g.rotate(Math.sin(time*1.5+i)*.12);g.drawImage(S[n],-fw/2,-fw/2,fw,fw);g.restore()});
+  g.fillStyle='#fff';for(let i=0;i<16;i++){const a=Math.sin(time*3+i*2.1);if(a>0){g.globalAlpha=a;star(g,((i*.618)%1)*w,((i*.377+.08)%1)*h,3+5*a)}}g.globalAlpha=1;
 }
 
 function buildBoats(){
